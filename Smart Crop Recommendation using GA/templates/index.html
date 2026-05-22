@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Crop Recommendation System — Genetic Algorithm & AI</title>
+  
+  <!-- Font Styles & Icon Libraries -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  
+  <!-- Application CSS Styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=1.1">
+</head>
+<body>
+
+  <!-- Background Ambient Glow Accents -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <main class="app-container">
+    
+    <!-- Header Section -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="logo-icon">
+          <i class="ti ti-seeding" aria-hidden="true"></i>
+        </div>
+        <div>
+          <h1>Smart Crop Recommendation</h1>
+          <p>AI-Powered Precision Agriculture using Genetic Algorithms & Gaussian Naive Bayes</p>
+        </div>
+      </div>
+      </div>
+    </header>
+
+    <!-- Content Dashboard Layout -->
+    <div class="dashboard-grid">
+      
+      <!-- LEFT COLUMN: Parameter Inputs & Sliders -->
+      <section class="input-panel">
+        
+        <!-- Preset quick templates -->
+        <div class="card presets-card">
+          <div class="section-label">
+            <i class="ti ti-wand" aria-hidden="true"></i> Quick Climate & Soil Presets
+          </div>
+          <div class="preset-badges">
+            <button class="preset-btn" data-preset="monsoon-rice" title="Warm, high rain, rich soil">🌾 Monsoon Rice</button>
+            <button class="preset-btn" data-preset="arid-mothbean" title="Hot, extremely dry, low rain">🌵 Arid Millet</button>
+            <button class="preset-btn" data-preset="banana-orchard" title="Tropical, hot, high nitrogen">🍌 Banana Grove</button>
+            <button class="preset-btn" data-preset="grapes-vineyard" title="Mild temp, dry air, potassium rich">🍇 Grape Vineyard</button>
+            <button class="preset-btn" data-preset="coffee-hills" title="Moderate rainfall, rich organic soil">☕ Coffee Estate</button>
+          </div>
+        </div>
+
+        <!-- Nutrient Inputs (N, P, K) -->
+        <div class="card parameters-card">
+          <div class="section-label">
+            <i class="ti ti-flask" aria-hidden="true"></i> Soil Nutrients (kg/ha)
+          </div>
+          
+          <div class="field-group">
+            <div class="field-header">
+              <label for="s-N">Nitrogen (N)</label>
+              <div class="val-display"><span id="v-N">90</span> <span class="unit">kg/ha</span></div>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="s-N" min="0" max="140" step="1" value="90">
+              <div class="slider-fill" style="width: 64.3%;"></div>
+            </div>
+            <span class="field-desc">Crucial for vegetative crop growth & green foliage</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label for="s-P">Phosphorus (P)</label>
+              <div class="val-display"><span id="v-P">42</span> <span class="unit">kg/ha</span></div>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="s-P" min="5" max="145" step="1" value="42">
+              <div class="slider-fill" style="width: 26.4%;"></div>
+            </div>
+            <span class="field-desc">Stimulates early root formation & flowering</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label for="s-K">Potassium (K)</label>
+              <div class="val-display"><span id="v-K">43</span> <span class="unit">kg/ha</span></div>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="s-K" min="5" max="205" step="1" value="43">
+              <div class="slider-fill" style="width: 19.0%;"></div>
+            </div>
+            <span class="field-desc">Enhances disease resistance & water retention</span>
+          </div>
+        </div>
+
+        <!-- Climate Inputs (Temp, Humidity, Rain) -->
+        <div class="card parameters-card">
+          <div class="section-label">
+            <i class="ti ti-cloud-sun" aria-hidden="true"></i> Climate Conditions
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label for="s-temperature">Temperature</label>
+              <div class="val-display"><span id="v-temperature">21.0</span> <span class="unit">°C</span></div>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="s-temperature" min="8" max="44" step="0.5" value="21.0">
+              <div class="slider-fill" style="width: 36.1%;"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label for="s-humidity">Humidity</label>
+              <div class="val-display"><span id="v-humidity">82</span> <span class="unit">%</span></div>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="s-humidity" min="14" max="100" step="1" value="82">
+              <div class="slider-fill" style="width: 79.1%;"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-header">
+              <label for="s-rainfall">Rainfall</label>
+              <div class="val-display"><span id="v-rainfall">203</span> <span class="unit">mm</span></div>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="s-rainfall" min="20" max="300" step="1" value="203">
+              <div class="slider-fill" style="width: 65.4%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soil pH Input -->
+        <div class="card parameters-card">
+          <div class="section-label">
+            <i class="ti ti-test-pipe" aria-hidden="true"></i> Soil Chemistry
+          </div>
+          <div class="field-group">
+            <div class="field-header">
+              <label for="s-ph">pH Level</label>
+              <div class="val-display"><span id="v-ph">6.5</span> <span class="unit">pH</span></div>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="s-ph" min="3.5" max="9.9" step="0.1" value="6.5">
+              <div class="slider-fill" style="width: 46.9%;"></div>
+            </div>
+            <div class="ph-scale-labels">
+              <span style="color: #FF5A5F">Acidic (3.5)</span>
+              <span style="color: #1D9E75">Neutral (7.0)</span>
+              <span style="color: #378ADD">Alkaline (9.9)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommend CTA Button -->
+        <button class="action-btn" id="predict-btn">
+          <div class="btn-content">
+            <i class="ti ti-brain" aria-hidden="true"></i>
+            <span>Run GA Crop Recommendation</span>
+          </div>
+          <div class="btn-ripple"></div>
+        </button>
+
+      </section>
+
+      <!-- RIGHT COLUMN: Dashboard Visualization Area -->
+      <section class="result-panel">
+        
+
+        <!-- Outer Results Display Container -->
+        <div class="result-content-wrap" id="result-area">
+          
+          <!-- Standard Placeholder Screen -->
+          <div class="placeholder-card">
+            <div class="placeholder-icon">
+              <i class="ti ti-seeding" aria-hidden="true"></i>
+            </div>
+            <h3>Agronomic AI Engine Ready</h3>
+            <p>Adjust the nutrient ranges or climate profiles in the left panel, or select a preset configuration, then execute the Genetic Algorithm to recommend optimal crops.</p>
+            <div class="feature-hints">
+              <div class="hint-item"><i class="ti ti-dna"></i> <span>PyTorch optimization</span></div>
+              <div class="hint-item"><i class="ti ti-chart-dots"></i> <span>Live convergence charts</span></div>
+              <div class="hint-item"><i class="ti ti-shield-check"></i> <span>Detailed diagnostic feedback</span></div>
+            </div>
+          </div>
+          
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Dynamic Templates loaded via JavaScript -->
+  <template id="dashboard-template">
+    <!-- Top Recommendation Summary -->
+    <div class="card result-card best-crop-card">
+      <div class="card-glow"></div>
+      
+      <div class="best-crop-header">
+        <div class="crop-avatar">
+          <span class="crop-emoji" id="best-crop-emoji">🌾</span>
+        </div>
+        <div class="best-crop-title">
+          <div class="rec-label">Top Agronomic Match</div>
+          <h2 id="best-crop-name">Rice</h2>
+          <div class="rec-badges">
+            <span id="best-crop-confidence-badge" class="badge">High Confidence</span>
+            <span class="badge badge-engine"><i class="ti ti-dna"></i> Evolved GA</span>
+          </div>
+        </div>
+        <div class="best-crop-percentage">
+          <span class="percent-num" id="best-crop-percent">95</span><span class="percent-symbol">%</span>
+          <span class="percent-lbl">Match Quality</span>
+        </div>
+      </div>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="best-crop-progress-bar"></div>
+      </div>
+    </div>
+
+
+    <!-- Soil Parameter Match Diagnostics -->
+    <div class="card diagnostics-card">
+      <div class="section-label">
+        <i class="ti ti-report-analytics" aria-hidden="true"></i> Soil & Climate Fit Diagnostics
+      </div>
+      <p class="diagnostics-desc">Detailed review of current parameters compared to optimal conditions for <span id="diagnostics-crop-name" style="font-weight: 600; color: var(--color-text-primary)">Rice</span>:</p>
+      
+      <div class="diagnostics-list" id="diagnostics-area">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Top 3 Recommendations -->
+    <div class="card rankings-card">
+      <div class="section-label">
+        <i class="ti ti-award" aria-hidden="true"></i> Top Alternative Recommendations
+      </div>
+      <div class="rankings-list" id="rankings-area">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </template>
+
+
+  <!-- JS Logic Application -->
+  <script src="{{ url_for('static', filename='app.js') }}?v=1.1"></script>
+</body>
+</html>
